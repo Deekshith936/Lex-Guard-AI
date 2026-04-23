@@ -1,0 +1,12 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+transformers==4.41.0
+torch==2.3.0
+datasets==2.19.0
+scikit-learn==1.4.2
+pandas==2.2.2
+numpy==1.26.4
+python-docx==1.1.2
+pymupdf==1.24.3
+accelerate==0.30.0

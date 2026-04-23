@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexGuard AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>LexGuard AI</h1>
+            <p class="tagline">Contract Risk Intelligence. Powered by Legal-BERT.</p>
+            <p class="subtitle">Trained on CUAD — 13,155 expert-annotated clauses from 509 real contracts (NeurIPS 2021)</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📄</div>
+                <h3 class="upload-text">Drag & drop your contract here</h3>
+                <p class="upload-formats">or click to browse (.docx, .pdf, .txt up to 10MB)</p>
+                <input type="file" id="fileInput" accept=".docx,.pdf,.txt">
+                <button class="btn" id="browseBtn">Browse Files</button>
+                <div class="file-info" id="fileInfo"></div>
+                <button class="btn" id="analyzeBtn" style="display: none; margin-top: 1rem;">Analyse Contract</button>
+            </div>
+
+            <div class="loading" id="loadingState">
+                <div class="spinner"></div>
+                <p>Analysing clauses with Legal-BERT...</p>
+            </div>
+
+            <div class="results-panel" id="resultsPanel">
+                <div class="dashboard-grid">
+                    <div class="score-card">
+                        <h2>Document Risk Score</h2>
+                        <div class="score-number" id="docScore">0</div>
+                        <div class="risk-badge" id="overallRiskBadge">Low Risk</div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <div class="stat-value text-critical" id="countCritical">0</div>
+                            <div class="stat-label">Critical Clauses</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value text-high" id="countHigh">0</div>
+                            <div class="stat-label">High Risk</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value text-medium" id="countMedium">0</div>
+                            <div class="stat-label">Medium Risk</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value text-low" id="countLow">0</div>
+                            <div class="stat-label">Low Risk</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <button class="btn btn-secondary" id="exportCsvBtn">Download CSV</button>
+                    <button class="btn btn-secondary" id="exportJsonBtn">Download JSON</button>
+                </div>
+
+                <h2 class="clauses-header">Identified Clauses</h2>
+                <div class="clause-list" id="clauseList">
+                    <!-- Clause cards generated here -->
+                </div>
+            </div>
+
+            <div class="about-panel">
+                <div class="about-header" id="aboutHeader">
+                    <h2>Methodology & Dataset</h2>
+                    <span id="aboutIcon">▼</span>
+                </div>
+                <div class="about-content" id="aboutContent">
+                    <h3>Dataset</h3>
+                    <p>CUAD v1 (Contract Understanding Atticus Dataset), NeurIPS 2021. Includes 13,155 expert-annotated clauses from 509 real commercial contracts sourced from SEC EDGAR.</p>
+                    
+                    <h3>Model</h3>
+                    <p>nlpaueb/legal-bert-base-uncased. 110M parameter language model pre-trained on 12GB of diverse English legal text.</p>
+                    
+                    <h3>Risk Mapping</h3>
+                    <ul>
+                        <li><strong>Critical:</strong> Revenue risks (e.g. Uncapped Liability, IP Ownership Assignment)</li>
+                        <li><strong>High:</strong> Restrictive covenants (e.g. Non-Compete, Indemnification)</li>
+                        <li><strong>Medium:</strong> General information (e.g. Governing Law, Dispute Resolution)</li>
+                        <li><strong>Low:</strong> Administrative boilerplate (e.g. Document Name, Parties)</li>
+                    </ul>
+                    
+                    <h3>Training</h3>
+                    <p>Fine-tuned using a 70/15/15 split, 4 epochs, early stopping, optimized for F1 macro.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
